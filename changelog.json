@@ -5,6 +5,17 @@
 		{
 			"changes": [
 				{
+					"detail": "New projects started on 0.20.0-beta.435, forty releases behind, so they missed source locations (beta.475): a React element can now name the file and line that wrote it, which Studio's element editor needs to find the code it edits.",
+					"kind": "changed",
+					"summary": "New projects start on AbsoluteJS 0.20.0-beta.476"
+				}
+			],
+			"date": "2026-11-30",
+			"version": "0.21.4"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Projects with every framework pass their own lint"
 				}
