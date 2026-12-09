@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "License: production use depends on good standing under any commercial agreement with the Licensor, and the license gains a termination clause with a 30-day cure period"
+				}
+			],
+			"date": "2026-12-09",
+			"version": "0.21.5"
+		},
+		{
+			"changes": [
+				{
 					"detail": "New projects started on 0.20.0-beta.435, forty releases behind, so they missed source locations (beta.475): a React element can now name the file and line that wrote it, which Studio's element editor needs to find the code it edits.",
 					"kind": "changed",
 					"summary": "New projects start on AbsoluteJS 0.20.0-beta.476"
