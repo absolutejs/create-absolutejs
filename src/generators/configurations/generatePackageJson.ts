@@ -530,6 +530,11 @@ export const createPackageJson = async ({
 		   SQLite drivers, exactly as the server does. */
 		scripts['db:generate'] = 'bun --bun drizzle-kit generate';
 		scripts['db:migrate'] = 'bun --bun drizzle-kit migrate';
+		/* drizzle-kit cannot open Bun's SQLite client, so local SQLite applies
+		   migrations through drizzle-orm's migrator (see
+		   generateSqliteMigrateScript). */
+		if (isLocalDb && databaseEngine === 'sqlite')
+			scripts['db:migrate'] = `bun ${databaseDirectory}/migrate.ts`;
 		scripts['db:studio'] = 'bun --bun drizzle-kit studio';
 		/* `drizzle.config.ts` imports it and the scripts above shell out to it. */
 		devDependencies['drizzle-kit'] = resolveVersion(

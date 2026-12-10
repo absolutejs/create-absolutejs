@@ -1,16 +1,35 @@
 {
-	"version": "8",
+	"type": "base",
+	"version": "10",
 	"dialect": "postgres",
 	"id": "9d194a19-609c-4f6f-8d0e-fe03ad5d72d7",
 	"prevIds": ["00000000-0000-0000-0000-000000000000"],
+	"footprints": [
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "users"],
+			"writes": [
+				"s|tbl|public.users",
+				"n|tbl|public.users",
+				"e|tbl|public.users",
+				"n|rel|public.users",
+				"n|type|public.users",
+				"n|rel|public.users_pkey"
+			],
+			"reads": ["n|sch|public"]
+		}
+	],
 	"ddl": [
 		{
-			"isRlsEnabled": false,
+			"schema": "public",
 			"name": "users",
-			"entityType": "tables",
-			"schema": "public"
+			"isRlsEnabled": false,
+			"entityType": "tables"
 		},
 		{
+			"schema": "public",
+			"table": "users",
+			"name": "auth_sub",
 			"type": "varchar(255)",
 			"typeSchema": null,
 			"notNull": true,
@@ -18,12 +37,12 @@
 			"default": null,
 			"generated": null,
 			"identity": null,
-			"name": "auth_sub",
-			"entityType": "columns",
-			"schema": "public",
-			"table": "users"
+			"entityType": "columns"
 		},
 		{
+			"schema": "public",
+			"table": "users",
+			"name": "created_at",
 			"type": "timestamp",
 			"typeSchema": null,
 			"notNull": true,
@@ -31,12 +50,12 @@
 			"default": "now()",
 			"generated": null,
 			"identity": null,
-			"name": "created_at",
-			"entityType": "columns",
-			"schema": "public",
-			"table": "users"
+			"entityType": "columns"
 		},
 		{
+			"schema": "public",
+			"table": "users",
+			"name": "metadata",
 			"type": "jsonb",
 			"typeSchema": null,
 			"notNull": false,
@@ -44,19 +63,15 @@
 			"default": "'{}'",
 			"generated": null,
 			"identity": null,
-			"name": "metadata",
-			"entityType": "columns",
-			"schema": "public",
-			"table": "users"
+			"entityType": "columns"
 		},
 		{
-			"columns": ["auth_sub"],
-			"nameExplicit": false,
-			"name": "users_pkey",
 			"schema": "public",
 			"table": "users",
+			"name": "users_pkey",
+			"columns": ["auth_sub"],
+			"nameExplicit": false,
 			"entityType": "pks"
 		}
-	],
-	"renames": []
+	]
 }

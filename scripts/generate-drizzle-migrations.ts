@@ -50,6 +50,27 @@ const initialSql = (directory: string) => {
 		: undefined;
 };
 
+/* A drizzle-kit bump can move the snapshot format while the SQL stays the
+   same; a new project's `db:generate` then refuses the committed snapshot
+   ("run drizzle-kit up"). Upgrade the template's snapshots in place with
+   `drizzle-kit up`, which never touches migration.sql. */
+const upgradeSnapshots = (project: string, template: string) => {
+	const migrations = join(project, 'db/migrations');
+	rmSync(migrations, { force: true, recursive: true });
+	cpSync(template, migrations, { recursive: true });
+	const upgrade = Bun.spawnSync(['bun', '--bun', 'drizzle-kit', 'up'], {
+		cwd: project,
+		env: { ...process.env, DATABASE_URL: 'file:unused.db' },
+		stderr: 'inherit',
+		stdout: 'inherit'
+	});
+	if (upgrade.exitCode !== 0)
+		throw new Error(`drizzle-kit up failed for ${template}`);
+	if (initialSql(migrations) !== initialSql(template))
+		throw new Error(`drizzle-kit up changed the SQL of ${template}`);
+	cpSync(migrations, template, { recursive: true });
+};
+
 for (const [databaseEngine, databaseHost] of targets) {
 	for (const usesAuth of [false, true]) {
 		const name = getMigrationTemplateName(
@@ -89,6 +110,7 @@ for (const [databaseEngine, databaseHost] of targets) {
 		const generated = join(project, 'db/migrations');
 		const template = join(templates, name);
 		if (initialSql(generated) === initialSql(template)) {
+			upgradeSnapshots(project, template);
 			console.log(`Unchanged ${name}`);
 			continue;
 		}

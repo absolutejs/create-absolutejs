@@ -1,16 +1,35 @@
 {
-	"version": "8",
+	"type": "base",
+	"version": "10",
 	"dialect": "postgres",
 	"id": "5a337cba-4b12-418c-b4fe-ae38fdc5ba8a",
 	"prevIds": ["00000000-0000-0000-0000-000000000000"],
+	"footprints": [
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "count_history"],
+			"writes": [
+				"s|tbl|public.count_history",
+				"n|tbl|public.count_history",
+				"e|tbl|public.count_history",
+				"n|rel|public.count_history",
+				"n|type|public.count_history",
+				"n|rel|public.count_history_pkey"
+			],
+			"reads": ["n|sch|public"]
+		}
+	],
 	"ddl": [
 		{
-			"isRlsEnabled": false,
+			"schema": "public",
 			"name": "count_history",
-			"entityType": "tables",
-			"schema": "public"
+			"isRlsEnabled": false,
+			"entityType": "tables"
 		},
 		{
+			"schema": "public",
+			"table": "count_history",
+			"name": "uid",
 			"type": "integer",
 			"typeSchema": null,
 			"notNull": true,
@@ -27,12 +46,12 @@
 				"cache": 1,
 				"cycle": false
 			},
-			"name": "uid",
-			"entityType": "columns",
-			"schema": "public",
-			"table": "count_history"
+			"entityType": "columns"
 		},
 		{
+			"schema": "public",
+			"table": "count_history",
+			"name": "count",
 			"type": "integer",
 			"typeSchema": null,
 			"notNull": true,
@@ -40,12 +59,12 @@
 			"default": null,
 			"generated": null,
 			"identity": null,
-			"name": "count",
-			"entityType": "columns",
-			"schema": "public",
-			"table": "count_history"
+			"entityType": "columns"
 		},
 		{
+			"schema": "public",
+			"table": "count_history",
+			"name": "created_at",
 			"type": "timestamp",
 			"typeSchema": null,
 			"notNull": true,
@@ -53,19 +72,15 @@
 			"default": "now()",
 			"generated": null,
 			"identity": null,
-			"name": "created_at",
-			"entityType": "columns",
-			"schema": "public",
-			"table": "count_history"
+			"entityType": "columns"
 		},
 		{
-			"columns": ["uid"],
-			"nameExplicit": false,
-			"name": "count_history_pkey",
 			"schema": "public",
 			"table": "count_history",
+			"name": "count_history_pkey",
+			"columns": ["uid"],
+			"nameExplicit": false,
 			"entityType": "pks"
 		}
-	],
-	"renames": []
+	]
 }

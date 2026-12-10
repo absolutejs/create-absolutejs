@@ -4,7 +4,10 @@ import { fileURLToPath } from 'url';
 import { isDrizzleDialect } from '../../typeGuards';
 import type { CreateConfiguration } from '../../types';
 import { checkSqliteInstalled } from '../../utils/checkSqliteInstalled';
-import { createDrizzleConfig } from '../configurations/generateDrizzleConfig';
+import {
+	createDrizzleConfig,
+	generateSqliteMigrateScript
+} from '../configurations/generateDrizzleConfig';
 import { scaffoldPrismaDatabase } from '../prisma/scaffoldPrismaDatabase';
 import {
 	getDrizzleKitDialect,
@@ -191,6 +194,11 @@ export const scaffoldDatabase = async ({
 			join(projectDatabaseDirectory, 'migrations'),
 			{ recursive: true }
 		);
+		if (getDrizzleKitDialect(databaseEngine, databaseHost) === 'sqlite')
+			writeFileSync(
+				join(projectDatabaseDirectory, 'migrate.ts'),
+				generateSqliteMigrateScript(databaseDirectory)
+			);
 
 		const drizzleTypes = generateDatabaseTypes({
 			authOption,

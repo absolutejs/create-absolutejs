@@ -5,6 +5,28 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "A new PostgreSQL Drizzle project's db:generate accepts its committed initial migration"
+				},
+				{
+					"kind": "changed",
+					"summary": "Local SQLite Drizzle projects apply migrations with drizzle-orm's migrator (db/migrate.ts over bun:sqlite) instead of drizzle-kit migrate, which cannot open Bun's SQLite client in drizzle-kit 1.0.0-rc.6"
+				},
+				{
+					"kind": "changed",
+					"summary": "New projects with auth or agentic features start on @absolutejs/auth 0.111.0, whose Drizzle tables type-check against drizzle-orm 1.0.0-rc.6"
+				},
+				{
+					"kind": "changed",
+					"summary": "New projects with Drizzle start on drizzle-orm and drizzle-kit 1.0.0-rc.6"
+				}
+			],
+			"date": "2026-12-10",
+			"version": "0.21.6"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "License: production use depends on good standing under any commercial agreement with the Licensor, and the license gains a termination clause with a 30-day cure period"
 				}

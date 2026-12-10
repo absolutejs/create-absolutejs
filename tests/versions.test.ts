@@ -15,6 +15,15 @@ describe('generated runtime versions', () => {
 		expect(versions['@absolutejs/scoped-state']).toBe('0.3.1');
 	});
 
+	test('pins the drizzle-orm and drizzle-kit release candidate it ships migrations for', () => {
+		expect(versions['drizzle-orm']).toBe('1.0.0-rc.6');
+		expect(versions['drizzle-kit']).toBe('1.0.0-rc.6');
+	});
+
+	test('pins the @absolutejs/auth release built on drizzle-orm 1.0.0-rc.6', () => {
+		expect(versions['@absolutejs/auth']).toBe('0.111.0');
+	});
+
 	test('uses only Elysia 2 package names and tested release-candidate versions', () => {
 		expect(versions.elysia).toBe('2.0.0-rc.1');
 		expect(versions['@elysia/cors']).toBe('2.0.0-rc.0');
