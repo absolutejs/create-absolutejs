@@ -148,7 +148,15 @@ export const createPackageJson = async ({
 		packageNames.add('vue-tsc');
 	}
 	if (flags.requiresHtmx) packageNames.add('@absolutejs/scoped-state');
-	if (orm === 'drizzle') packageNames.add('drizzle-orm');
+	/* @absolutejs/auth (and the agent packages beside it) peer on drizzle-orm.
+	   Left to auto-install that peer, bun picks the highest version in range,
+	   and drizzle's preview builds (`1.0.0-rc.5-ab785fc`) sort above
+	   `1.0.0-rc.6` in semver because an alphanumeric prerelease identifier
+	   outranks a numeric one. Pin the release every project with auth runs on,
+	   whatever its ORM. */
+	const needsDrizzleOrm =
+		orm === 'drizzle' || authOption === 'abs' || agentic;
+	if (needsDrizzleOrm) packageNames.add('drizzle-orm');
 
 	switch (databaseHost) {
 		case 'neon':
@@ -401,7 +409,7 @@ export const createPackageJson = async ({
 		);
 	}
 
-	if (orm === 'drizzle') {
+	if (needsDrizzleOrm) {
 		dependencies['drizzle-orm'] = resolveVersion(
 			'drizzle-orm',
 			versions['drizzle-orm']

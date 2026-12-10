@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "fixed",
+					"summary": "Projects with auth or agentic features but no Drizzle ORM pin drizzle-orm 1.0.0-rc.6 instead of letting bun auto-install a preview build (1.0.0-rc.5-ab785fc) for @absolutejs/auth's peer"
+				}
+			],
+			"date": "2026-12-10",
+			"version": "0.21.7"
+		},
+		{
+			"changes": [
+				{
+					"kind": "fixed",
 					"summary": "A new PostgreSQL Drizzle project's db:generate accepts its committed initial migration"
 				},
 				{
