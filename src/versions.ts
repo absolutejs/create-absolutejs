@@ -50,7 +50,7 @@ export const versions = {
 	'@absolutejs/agent-runtime': '0.2.7',
 	'@absolutejs/agent-sandbox': '0.2.2',
 	'@absolutejs/agent-trust': '0.2.2',
-	'@absolutejs/auth': '0.111.0',
+	'@absolutejs/auth': '0.112.0',
 	'@absolutejs/egress': '0.3.3',
 	'@absolutejs/execution': '0.14.12',
 	'@absolutejs/manifest': '0.10.0',

@@ -5,6 +5,17 @@
 		{
 			"changes": [
 				{
+					"detail": "Generated projects pin @absolutejs/auth 0.112.0 (adds @absolutejs/auth/impersonation). The CLI's own dependency is now a range (>=0.111.0 <0.113.0) instead of an exact pin, so an app holding either version shares one copy of auth instead of getting a second one nested under create-absolutejs.",
+					"kind": "changed",
+					"summary": "New projects start on @absolutejs/auth 0.112.0; the CLI admits 0.111 to 0.112"
+				}
+			],
+			"date": "2026-12-11",
+			"version": "0.21.9"
+		},
+		{
+			"changes": [
+				{
 					"detail": "New projects started on 0.20.0-beta.476. In development, a half-written edit that made a page's code throw as it loaded left the page dead until a manual reload; from beta.495 the page reloads on the next saved change, so the fix shows by itself.",
 					"kind": "changed",
 					"summary": "New projects start on AbsoluteJS 0.20.0-beta.495"

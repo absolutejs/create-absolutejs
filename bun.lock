@@ -5,7 +5,7 @@
     "": {
       "name": "create-absolutejs",
       "dependencies": {
-        "@absolutejs/auth": "0.111.0",
+        "@absolutejs/auth": ">=0.111.0 <0.113.0",
         "@clack/prompts": "1.8.1",
         "picocolors": "1.1.1",
       },
