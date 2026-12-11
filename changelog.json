@@ -5,6 +5,17 @@
 		{
 			"changes": [
 				{
+					"detail": "New projects started on 0.20.0-beta.476. In development, a half-written edit that made a page's code throw as it loaded left the page dead until a manual reload; from beta.495 the page reloads on the next saved change, so the fix shows by itself.",
+					"kind": "changed",
+					"summary": "New projects start on AbsoluteJS 0.20.0-beta.495"
+				}
+			],
+			"date": "2026-12-11",
+			"version": "0.21.8"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Projects with auth or agentic features but no Drizzle ORM pin drizzle-orm 1.0.0-rc.6 instead of letting bun auto-install a preview build (1.0.0-rc.5-ab785fc) for @absolutejs/auth's peer"
 				}
