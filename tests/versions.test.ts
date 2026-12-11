@@ -26,7 +26,7 @@ describe('generated runtime versions', () => {
 	});
 
 	test('pins the @absolutejs/auth release built on drizzle-orm 1.0.0-rc.6', () => {
-		expect(versions['@absolutejs/auth']).toBe('0.111.0');
+		expect(versions['@absolutejs/auth']).toBe('0.112.0');
 	});
 
 	test('uses only Elysia 2 package names and tested release-candidate versions', () => {

@@ -4,7 +4,7 @@
 		"create-absolutejs": "dist/index.js"
 	},
 	"dependencies": {
-		"@absolutejs/auth": "0.111.0",
+		"@absolutejs/auth": ">=0.111.0 <0.113.0",
 		"@clack/prompts": "1.8.1",
 		"picocolors": "1.1.1"
 	},
@@ -66,5 +66,5 @@
 		"typecheck": "bun run tsc --noEmit"
 	},
 	"type": "module",
-	"version": "0.21.8"
+	"version": "0.21.9"
 }
