@@ -4,6 +4,7 @@ import type { CreateConfiguration } from '../../types';
 import { collectDependencies } from './collectDependencies';
 import { computeFlags } from './computeFlags';
 import { generateBuildBlock } from './generateBuildBlock';
+import { generateCompute } from './generateCompute';
 import { generateDBBlock } from './generateDBBlock';
 import { generateImportsBlock } from './generateImportsBlock';
 import { generateRoutesBlock } from './generateRoutesBlock';
@@ -167,17 +168,27 @@ ${authOption === 'abs' ? `\n${guardBlock}` : ''}
   .use(networking)
 
 `;
-	writeFileSync(
-		join(backendDirectory, 'api.ts'),
-		hasDatabase && authOption !== 'abs'
-			? `import { Elysia, t } from 'elysia'
+	const compute = plugins.includes('@absolutejs/compute');
+	if (compute) generateCompute(backendDirectory);
+	const computeImport = compute
+		? "import { computeApi } from './compute'\n"
+		: '';
+	const computeRoute = compute ? '\n.use(computeApi)' : '';
+	const useDatabase = hasDatabase && authOption !== 'abs';
+	const app = useDatabase
+		? `import { Elysia, t } from 'elysia'
 import type { DatabaseType } from '../types/databaseTypes'
 import { getCountHistory, createCountHistory } from './handlers/countHistoryHandlers'
-export const createApi = (db: DatabaseType) => new Elysia({name:'application-api'})
+${computeImport}export const createApi = (db: DatabaseType) => new Elysia({name:'application-api'})${computeRoute}
 ${generateRoutesBlock({ authOption: 'none', databaseEngine, frontendDirectories: {} })}
 export type Api = ReturnType<typeof createApi>
 `
-			: "import { Elysia } from 'elysia'\n\n// Add typed JSON subapps here; keep page rendering and lifecycle in server.ts.\nexport const api = new Elysia({ name: 'application-api' })\nexport type Api = typeof api\n"
-	);
+		: `import { Elysia } from 'elysia'
+${computeImport}
+// Add typed JSON subapps here; keep page rendering and lifecycle in server.ts.
+export const api = new Elysia({ name: 'application-api' })${computeRoute}
+export type Api = typeof api
+`;
+	writeFileSync(join(backendDirectory, 'api.ts'), app);
 	writeFileSync(serverFilePath, content);
 };

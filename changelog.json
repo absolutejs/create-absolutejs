@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Select @absolutejs/compute for a typed worker-backed API with automatic foreground reservation. Pin AbsoluteJS beta.503 for task discovery."
+				}
+			],
+			"date": "2026-12-14",
+			"version": "0.21.12"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "New projects start on AbsoluteJS 0.20.0-beta.501"
 				}

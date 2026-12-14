@@ -241,3 +241,17 @@ This includes Vue Router parameters while navigating away from a page.
 This default does not rewrite existing projects. To adopt it, add
 `"noUncheckedIndexedAccess": true` under `compilerOptions` in your tsconfig.json
 and resolve the resulting diagnostics with checks or explicit fallbacks.
+
+## Typed CPU tasks
+
+Run `bun create absolutejs my-app --skip --plugin @absolutejs/compute` with
+Bun 1.4.2 or newer. The opt-in starter adds a typed `POST /compute/total`
+route to the existing API for every frontend. Send `[10, 20, 12]` as JSON
+to get `{"total":42}`. Replace the sum in `src/backend/total.ts` with
+your CPU-intensive work. A small sum is just an example.
+
+`src/backend/compute.ts` binds the task once. If you install Queue, use
+`sum.handler(saveResult)` in the same process to share that pool. The
+handler marks the work as background. With two slots, the pool reserves
+one for foreground calls. With only one slot both kinds of work share it.
+Drain the Queue worker before shutting down the server.
