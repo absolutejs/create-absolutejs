@@ -156,6 +156,7 @@ export const generateServerFile = ({
 	 * registered, AbsoluteJS logs every route that throws, renders error.html
 	 * for page requests, and keeps 404s quiet. */
 	const metrics = plugins.includes('@absolutejs/metrics');
+	const compute = plugins.includes('@absolutejs/compute');
 	if (metrics)
 		writeFileSync(
 			join(backendDirectory, 'metrics.ts'),
@@ -165,7 +166,7 @@ export const generateServerFile = ({
 export const registry = createMetricsRegistry()
 const token = process.env.METRICS_TOKEN?.trim()
 export const metricsApi = await metricsPlugin({
- registry,
+ registry,${compute ? '\n computeDashboard: !!token,' : ''}
  authorize: request => !!token && request.headers.get('authorization') === 'Bearer ' + token
 })
 `
@@ -183,7 +184,6 @@ ${authOption === 'abs' ? `\n${guardBlock}` : ''}
   .use(networking)
 
 `;
-	const compute = plugins.includes('@absolutejs/compute');
 	if (compute) generateCompute(backendDirectory, metrics);
 	const computeImport = compute
 		? "import { computeApi } from './compute'\n"

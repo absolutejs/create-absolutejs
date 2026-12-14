@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Mount the live Compute dashboard when Compute and Metrics are selected and METRICS_TOKEN is set."
+				}
+			],
+			"date": "2026-12-14",
+			"version": "0.21.14"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Offer a bearer-protected Prometheus registry and wire Compute pool metrics when both plugins are selected."
 				}
 			],

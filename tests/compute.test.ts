@@ -58,7 +58,7 @@ for (const metrics of [false, true])
 					JSON.parse(source('package.json')).dependencies[
 						'@absolutejs/metrics'
 					]
-				).toBe(metrics ? '0.5.0' : undefined);
+				).toBe(metrics ? '0.6.0' : undefined);
 				for (const databaseEngine of ['none', 'sqlite'] as const) {
 					generateServerFile({
 						...options,
@@ -85,8 +85,14 @@ for (const metrics of [false, true])
 					expect(source('server.ts').includes('metricsApi')).toBe(
 						metrics
 					);
-					if (metrics)
+					if (metrics) {
 						expect(source('metrics.ts')).toContain('!!token &&');
+						expect(
+							source('metrics.ts').includes(
+								'computeDashboard: !!token'
+							)
+						).toBe(enabled);
+					}
 					if (enabled) {
 						expect(
 							source('compute.ts').includes('metrics: true')

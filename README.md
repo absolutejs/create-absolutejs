@@ -271,3 +271,11 @@ keeps timing collection off and adds no metrics route.
 
 [Example queries](https://github.com/absolutejs/metrics#compute-pools)
 cover slot utilization, queue latency and reservation pressure.
+
+With both plugins selected and a nonempty server-side `METRICS_TOKEN`,
+open `/metrics/compute` and enter the token to see live worker capacity,
+latency percentiles and reservation guidance. Connect over HTTPS or
+loopback. Without a token the starter leaves the dashboard unmounted.
+The public sign-in page contains no pool data. The dashboard keeps
+up to five minutes of samples in this tab. Use Prometheus for history
+across restarts or multiple replicas.
