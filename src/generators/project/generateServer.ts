@@ -155,13 +155,28 @@ export const generateServerFile = ({
 	/* No app-level onError: while the app has none of its own, wherever it is
 	 * registered, AbsoluteJS logs every route that throws, renders error.html
 	 * for page requests, and keeps 404s quiet. */
-	const content = `${importsBlock}
+	const metrics = plugins.includes('@absolutejs/metrics');
+	if (metrics)
+		writeFileSync(
+			join(backendDirectory, 'metrics.ts'),
+			`import { createMetricsRegistry, metricsPlugin } from '@absolutejs/metrics'
+
+// Register other collectors here. Keep the token out of client code.
+export const registry = createMetricsRegistry()
+const token = process.env.METRICS_TOKEN?.trim()
+export const metricsApi = await metricsPlugin({
+ registry,
+ authorize: request => !!token && request.headers.get('authorization') === 'Bearer ' + token
+})
+`
+		);
+	const content = `${importsBlock}${metrics ? "\nimport { metricsApi } from './metrics'" : ''}
 import { ${hasDatabase && authOption !== 'abs' ? 'createApi' : 'api'} } from './api'
 
 ${manifestBlock}
 ${dbBlock ? `${dbBlock}\n` : ''}${hasDatabase && authOption !== 'abs' ? 'const api = createApi(db)\n' : ''}${authBlock}${rateLimitBlock}${scopedStateBlock}
 export const server = new Elysia()
-.use([absolutejs, api${useBlock ? `, ${useBlock}` : ''}])
+.use([absolutejs, api${metrics ? ', metricsApi' : ''}${useBlock ? `, ${useBlock}` : ''}])
 ${authOption === 'abs' ? `\n${guardBlock}` : ''}
   ${routesBlock}
   ${plugins.includes('@elysia/openapi') ? '.use(openapi())' : ''}
@@ -169,7 +184,7 @@ ${authOption === 'abs' ? `\n${guardBlock}` : ''}
 
 `;
 	const compute = plugins.includes('@absolutejs/compute');
-	if (compute) generateCompute(backendDirectory);
+	if (compute) generateCompute(backendDirectory, metrics);
 	const computeImport = compute
 		? "import { computeApi } from './compute'\n"
 		: '';

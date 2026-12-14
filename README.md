@@ -255,3 +255,19 @@ your CPU-intensive work. A small sum is just an example.
 handler marks the work as background. With two slots, the pool reserves
 one for foreground calls. With only one slot both kinds of work share it.
 Drain the Queue worker before shutting down the server.
+
+### Monitor a shared pool
+
+```sh
+bun create absolutejs my-app --skip --plugin @absolutejs/compute --plugin @absolutejs/metrics
+```
+
+Set a private, random `METRICS_TOKEN` on the server. Point Prometheus at
+`GET /metrics` with the matching bearer credential over a trusted connection.
+Missing configuration and incorrect credentials both return 401.
+The Metrics plugin alone creates a registry in `src/backend/metrics.ts`.
+Selecting Compute as well registers the pool automatically. Compute alone
+keeps timing collection off and adds no metrics route.
+
+[Example queries](https://github.com/absolutejs/metrics#compute-pools)
+cover slot utilization, queue latency and reservation pressure.

@@ -56,6 +56,11 @@ export const availableFrontends = [
 export const availableORMs = ['drizzle', 'prisma', 'none'] as const;
 export const availablePlugins: AvailableDependency[] = [
 	{
+		label: cyan('Prometheus metrics with @absolutejs/metrics'),
+		latestVersion: versions['@absolutejs/metrics'],
+		value: '@absolutejs/metrics'
+	},
+	{
 		label: cyan('CPU tasks with @absolutejs/compute'),
 		latestVersion: versions['@absolutejs/compute'],
 		value: '@absolutejs/compute'
