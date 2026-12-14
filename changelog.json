@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "New projects start on AbsoluteJS 0.20.0-beta.501"
+				}
+			],
+			"date": "2026-12-14",
+			"version": "0.21.11"
+		},
+		{
+			"changes": [
+				{
 					"detail": "Pins @absolutejs/absolute 0.20.0-beta.497, so `absolute typecheck` reads the framework's stylesheet declarations and `import './site.css'` passes in a new project, whose tsconfig excludes node_modules.",
 					"kind": "changed",
 					"summary": "New projects start on AbsoluteJS 0.20.0-beta.497"
