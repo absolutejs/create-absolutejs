@@ -277,6 +277,13 @@ and `absolute compile` rebuild the imported Rust task for the build host.
 See [native tasks](https://github.com/absolutejs/compute#isolate-a-native-task)
 for the deployment checks and failure behavior.
 
+Edit the `compute_task!` block in Rust to change the task signature.
+Run `bun run absolute-compute bind src/backend/nativeSum` before typechecking.
+Commit the generated TypeScript file unchanged and exclude it from formatting.
+Use `bun run absolute-compute bind src/backend/nativeSum --check` in CI.
+A used task regenerates after a successful signature change in dev. Prepare
+and compile reject a stale binding without changing your source files.
+
 For crates and multiple Rust files, scaffold a Cargo task with
 `bun run absolute-compute init src/backend/distinctSum --cargo`. Install
 dependencies with `cargo add --manifest-path src/backend/distinctSum.rust/Cargo.toml itertools`.

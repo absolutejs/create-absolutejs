@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Use generated Rust bindings and stale signature checks with Compute 0.7.0 and AbsoluteJS beta.509."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.20"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Pin Compute 0.6.0 and AbsoluteJS beta.508 to build and reload Cargo tasks in generated projects."
 				}
 			],
