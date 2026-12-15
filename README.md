@@ -298,6 +298,17 @@ task and Eden. For large whole-buffer calls on Linux, set `sharedMemory: true`
 on the process pool to try anonymous tmpfs transfers. Budget extra shared
 pages per busy worker. See [shared Rust types](https://github.com/absolutejs/compute#share-rust-types-and-return-typed-errors).
 
+With Compute 0.11 and AbsoluteJS beta.512, use
+`bun run absolute-compute init src/backend/tasks/images --workspace`
+and repeat for `src/backend/tasks/analytics`. Each `#[task]` function gets
+a typed binding and its own library. Commit the shared Cargo.toml, Cargo.lock
+and shared.rs alongside the tasks. Install JS dependencies before running
+Cargo because Compute includes the Rust macro crate. Use
+`bun run absolute-compute upgrade src/backend/tasks/total --check` to
+inspect an older generated task and omit `--check` to migrate it. Single
+files join the workspace and standalone Cargo projects keep their manifests.
+Rerun upgrade when the locked macro version changes.
+
 For crates and multiple Rust files, scaffold a Cargo task with
 `bun run absolute-compute init src/backend/distinctSum --cargo`. Install
 dependencies with `cargo add --manifest-path src/backend/distinctSum.rust/Cargo.toml itertools`.

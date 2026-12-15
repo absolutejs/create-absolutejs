@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Use AbsoluteJS beta.512 and Compute 0.11 for shared Rust task workspaces and in-place scaffold upgrades."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.24"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Pin Compute 0.10 and AbsoluteJS beta.511 for reusable Rust types, typed errors and optional shared memory."
 				}
 			],
