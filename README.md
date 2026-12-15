@@ -280,12 +280,17 @@ for the deployment checks and failure behavior.
 Edit the `compute_task!` block in Rust to change the task signature.
 New scaffolds support strings, typed arrays, nullable values, lists and named
 structs defined inside that block. Binary requests and replies each have a
-16 MiB limit. Keep 64-bit integers as `bigint` until the JSON boundary.
+16 MiB default limit. Keep 64-bit integers as `bigint` until the JSON boundary.
 Run `bun run absolute-compute bind src/backend/nativeSum` before typechecking.
 Commit the generated TypeScript file unchanged and exclude it from formatting.
 Use `bun run absolute-compute bind src/backend/nativeSum --check` in CI.
 A used task regenerates after a successful signature change in dev. Prepare
 and compile reject a stale binding without changing your source files.
+
+For tasks taking and returning a single `Uint8Array`, use a fresh Compute
+0.9 scaffold. Set `binaryMiB` on a process call to allow up to 64 MiB per
+direction. Use `pool.stream(task, source)` for independent chunks, with
+backpressure and cancellation. See the [byte transfer guide](https://github.com/absolutejs/compute#large-buffers-and-streaming).
 
 For crates and multiple Rust files, scaffold a Cargo task with
 `bun run absolute-compute init src/backend/distinctSum --cargo`. Install

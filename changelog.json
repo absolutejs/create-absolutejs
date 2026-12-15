@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Pin Compute 0.9 for bounded byte transfers and pull-based streaming in process pools."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.22"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Pin Compute 0.8 and AbsoluteJS beta.510 for typed Rust buffers, strings and structured results."
 				}
 			],

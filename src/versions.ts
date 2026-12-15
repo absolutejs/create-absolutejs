@@ -41,7 +41,7 @@ export const versions = {
 	'@absolutejs/a2a': '0.3.6',
 	/* ── Core ─────────────────────────────────────────────── */
 	'@absolutejs/absolute': '0.20.0-beta.510',
-	'@absolutejs/compute': '0.8.0',
+	'@absolutejs/compute': '0.9.0',
 	'@absolutejs/metrics': '0.6.2',
 	'@absolutejs/agency': '0.7.4',
 	'@absolutejs/agent-conformance': '0.15.1',
