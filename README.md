@@ -256,6 +256,25 @@ handler marks the work as background. With two slots, the pool reserves
 one for foreground calls. With only one slot both kinds of work share it.
 Drain the Queue worker before shutting down the server.
 
+### Add an isolated Rust task
+
+With the Compute plugin installed and rustc on your path, run these commands
+from your generated project. The default TypeScript route requires no Rust.
+
+```sh
+bun run absolute-compute init src/backend/nativeSum
+bun run absolute-compute build src/backend/nativeSum
+bun run absolute-compute check src/backend/nativeSum
+```
+
+In `src/backend/compute.ts`, add `isolation: 'process'` to the existing pool.
+Import `nativeSum` from `./nativeSum`, then call
+`pool.run(nativeSum, new Int32Array([40, 2]))` to get `42`. The generated
+handler refuses to load its library in the server or a thread pool. Build
+the library for the target host before preparing or compiling the server.
+See [native tasks](https://github.com/absolutejs/compute#isolate-a-native-task)
+for the deployment checks and failure behavior.
+
 ### Monitor a shared pool
 
 ```sh

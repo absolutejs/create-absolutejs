@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "Include Compute 0.4.0 native task tooling in Compute starters and use AbsoluteJS beta.505 for native deployment support."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.15"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Mount the live Compute dashboard when Compute and Metrics are selected and METRICS_TOKEN is set."
 				}
