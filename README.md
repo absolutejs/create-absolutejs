@@ -278,6 +278,9 @@ See [native tasks](https://github.com/absolutejs/compute#isolate-a-native-task)
 for the deployment checks and failure behavior.
 
 Edit the `compute_task!` block in Rust to change the task signature.
+New scaffolds support strings, typed arrays, nullable values, lists and named
+structs defined inside that block. Binary requests and replies each have a
+16 MiB limit. Keep 64-bit integers as `bigint` until the JSON boundary.
 Run `bun run absolute-compute bind src/backend/nativeSum` before typechecking.
 Commit the generated TypeScript file unchanged and exclude it from formatting.
 Use `bun run absolute-compute bind src/backend/nativeSum --check` in CI.
