@@ -270,8 +270,9 @@ bun run absolute-compute check src/backend/nativeSum
 In `src/backend/compute.ts`, add `isolation: 'process'` to the existing pool.
 Import `nativeSum` from `./nativeSum`, then call
 `pool.run(nativeSum, new Int32Array([40, 2]))` to get `42`. The generated
-handler refuses to load its library in the server or a thread pool. Build
-the library for the target host before preparing or compiling the server.
+handler refuses to load its library in the server or a thread pool. The
+manual build is for development. With rustc installed, `absolute prepare`
+and `absolute compile` rebuild the imported Rust task for the build host.
 See [native tasks](https://github.com/absolutejs/compute#isolate-a-native-task)
 for the deployment checks and failure behavior.
 
@@ -285,7 +286,9 @@ Set a private, random `METRICS_TOKEN` on the server. Point Prometheus at
 `GET /metrics` with the matching bearer credential over a trusted connection.
 Missing configuration and incorrect credentials both return 401.
 The Metrics plugin alone creates a registry in `src/backend/metrics.ts`.
-Selecting Compute as well registers the pool automatically. Compute alone
+Selecting Compute as well registers the pool automatically. Add
+`isolation: 'process'` to that pool for worker CPU, resident memory,
+sample age and unexpected exit and restart counts in the dashboard. Compute alone
 keeps timing collection off and adds no metrics route.
 
 [Example queries](https://github.com/absolutejs/metrics#compute-pools)
