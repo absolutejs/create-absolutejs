@@ -288,9 +288,15 @@ A used task regenerates after a successful signature change in dev. Prepare
 and compile reject a stale binding without changing your source files.
 
 For tasks taking and returning a single `Uint8Array`, use a fresh Compute
-0.9 scaffold. Set `binaryMiB` on a process call to allow up to 64 MiB per
+0.10 scaffold. Set `binaryMiB` on a process call to allow up to 64 MiB per
 direction. Use `pool.stream(task, source)` for independent chunks, with
 backpressure and cancellation. See the [byte transfer guide](https://github.com/absolutejs/compute#large-buffers-and-streaming).
+
+Share `compute_types!` declarations using sibling `*.types.rs` files.
+Enums, tuples and `Result<T, E>` keep their types through the generated
+task and Eden. For large whole-buffer calls on Linux, set `sharedMemory: true`
+on the process pool to try anonymous tmpfs transfers. Budget extra shared
+pages per busy worker. See [shared Rust types](https://github.com/absolutejs/compute#share-rust-types-and-return-typed-errors).
 
 For crates and multiple Rust files, scaffold a Cargo task with
 `bun run absolute-compute init src/backend/distinctSum --cargo`. Install

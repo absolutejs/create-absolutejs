@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Pin Compute 0.10 and AbsoluteJS beta.511 for reusable Rust types, typed errors and optional shared memory."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.23"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Pin Compute 0.9 for bounded byte transfers and pull-based streaming in process pools."
 				}
 			],
