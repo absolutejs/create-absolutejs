@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Ship live macOS and Windows process monitoring and opt-in Linux cgroup limits with Compute and Metrics starters."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.17"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Include process monitoring in Compute and Metrics starters and automatic Rust task packaging with AbsoluteJS beta.506."
 				}
 			],

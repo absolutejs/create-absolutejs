@@ -53,12 +53,12 @@ for (const metrics of [false, true])
 					JSON.parse(source('package.json')).dependencies[
 						'@absolutejs/compute'
 					]
-				).toBe(enabled ? '0.5.1' : undefined);
+				).toBe(enabled ? '0.5.2' : undefined);
 				expect(
 					JSON.parse(source('package.json')).dependencies[
 						'@absolutejs/metrics'
 					]
-				).toBe(metrics ? '0.6.1' : undefined);
+				).toBe(metrics ? '0.6.2' : undefined);
 				for (const databaseEngine of ['none', 'sqlite'] as const) {
 					generateServerFile({
 						...options,

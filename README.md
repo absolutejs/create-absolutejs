@@ -288,8 +288,12 @@ Missing configuration and incorrect credentials both return 401.
 The Metrics plugin alone creates a registry in `src/backend/metrics.ts`.
 Selecting Compute as well registers the pool automatically. Add
 `isolation: 'process'` to that pool for worker CPU, resident memory,
-sample age and unexpected exit and restart counts in the dashboard. Compute alone
-keeps timing collection off and adds no metrics route.
+sample age and unexpected exit and restart counts in the dashboard.
+Linux, macOS and Windows support sampling during synchronous native work.
+On Linux you can also set [processLimits](https://github.com/absolutejs/compute#enforce-process-limits-on-linux)
+with a delegated cgroup v2 parent to cap worker memory, CPU bandwidth
+and OS task count. Limits are opt-in. Compute alone keeps timing collection
+off and adds no metrics route.
 
 [Example queries](https://github.com/absolutejs/metrics#compute-pools)
 cover slot utilization, queue latency and reservation pressure.
