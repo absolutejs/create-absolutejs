@@ -263,15 +263,16 @@ from your generated project. The default TypeScript route requires no Rust.
 
 ```sh
 bun run absolute-compute init src/backend/nativeSum
-bun run absolute-compute build src/backend/nativeSum
-bun run absolute-compute check src/backend/nativeSum
 ```
 
 In `src/backend/compute.ts`, add `isolation: 'process'` to the existing pool.
 Import `nativeSum` from `./nativeSum`, then call
 `pool.run(nativeSum, new Int32Array([40, 2]))` to get `42`. The generated
-handler refuses to load its library in the server or a thread pool. The
-manual build is for development. With rustc installed, `absolute prepare`
+handler refuses to load its library in the server or a thread pool. With
+backend HMR enabled, `absolute dev` builds the library on first use. Edit
+`nativeSum.rs` and save to reload it. Active calls finish and failed builds
+keep the previous library available. Outside dev, run
+`bun run absolute-compute build src/backend/nativeSum`. With rustc installed, `absolute prepare`
 and `absolute compile` rebuild the imported Rust task for the build host.
 See [native tasks](https://github.com/absolutejs/compute#isolate-a-native-task)
 for the deployment checks and failure behavior.

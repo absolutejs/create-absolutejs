@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Use AbsoluteJS beta.507 and Compute 0.5.3 for Rust hot reload in generated apps."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.18"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Ship live macOS and Windows process monitoring and opt-in Linux cgroup limits with Compute and Metrics starters."
 				}
 			],
