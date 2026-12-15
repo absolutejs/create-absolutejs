@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Pin Compute 0.6.0 and AbsoluteJS beta.508 to build and reload Cargo tasks in generated projects."
+				}
+			],
+			"date": "2026-12-15",
+			"version": "0.21.19"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Use AbsoluteJS beta.507 and Compute 0.5.3 for Rust hot reload in generated apps."
 				}
 			],

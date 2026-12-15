@@ -277,6 +277,13 @@ and `absolute compile` rebuild the imported Rust task for the build host.
 See [native tasks](https://github.com/absolutejs/compute#isolate-a-native-task)
 for the deployment checks and failure behavior.
 
+For crates and multiple Rust files, scaffold a Cargo task with
+`bun run absolute-compute init src/backend/distinctSum --cargo`. Install
+dependencies with `cargo add --manifest-path src/backend/distinctSum.rust/Cargo.toml itertools`.
+Commit the entire project including `Cargo.lock` alongside `distinctSum.ts`.
+The same process pool can call either task. Development watches nested
+Rust files and production builds use the locked dependencies.
+
 ### Monitor a shared pool
 
 ```sh
