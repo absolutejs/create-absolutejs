@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Pin AbsoluteJS beta.519 for interrupted Doctor install recovery."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.21.31"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Pin AbsoluteJS beta.518 for staged Doctor dependency repairs."
 				}
 			],
