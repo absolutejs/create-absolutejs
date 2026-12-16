@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Pin AbsoluteJS beta.518 for staged Doctor dependency repairs."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.21.30"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Pin AbsoluteJS beta.517 so Doctor dependency repairs skip lifecycle scripts."
 				}
 			],
