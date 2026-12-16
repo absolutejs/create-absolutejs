@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Pin Compute 0.11.1 and AbsoluteJS beta.513 for custom Rust task migrations and opt-in Cargo downloads."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.21.25"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Use AbsoluteJS beta.512 and Compute 0.11 for shared Rust task workspaces and in-place scaffold upgrades."
 				}
 			],

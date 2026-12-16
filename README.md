@@ -308,6 +308,10 @@ Cargo because Compute includes the Rust macro crate. Use
 inspect an older generated task and omit `--check` to migrate it. Single
 files join the workspace and standalone Cargo projects keep their manifests.
 Rerun upgrade when the locked macro version changes.
+With Compute 0.11.1, add `--preserve` to adopt custom Rust or a manual
+binding. Edited generated bindings become manually maintained. Verify the
+FFI declarations yourself. Use `--fetch` to download missing locked Cargo
+dependencies during migration. Keep `--check` offline.
 
 For crates and multiple Rust files, scaffold a Cargo task with
 `bun run absolute-compute init src/backend/distinctSum --cargo`. Install

@@ -40,8 +40,8 @@ export const versions = {
 	'@absolutejs/rate-limit': '0.8.0',
 	'@absolutejs/a2a': '0.3.6',
 	/* ── Core ─────────────────────────────────────────────── */
-	'@absolutejs/absolute': '0.20.0-beta.512',
-	'@absolutejs/compute': '0.11.0',
+	'@absolutejs/absolute': '0.20.0-beta.513',
+	'@absolutejs/compute': '0.11.1',
 	'@absolutejs/metrics': '0.6.2',
 	'@absolutejs/agency': '0.7.4',
 	'@absolutejs/agent-conformance': '0.15.1',
