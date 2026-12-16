@@ -308,6 +308,14 @@ Cargo because Compute includes the Rust macro crate. Use
 inspect an older generated task and omit `--check` to migrate it. Single
 files join the workspace and standalone Cargo projects keep their manifests.
 Rerun upgrade when the locked macro version changes.
+With Compute 0.12, run `bun run absolute doctor --compute` to inspect
+native tasks for this host. TypeScript-only tasks need no Rust toolchain.
+Add `--build` in a trusted project to compile offline in temporary storage
+and check generated bindings against Rust signatures. Cargo build scripts
+can run project code. Even `--all` skips compilation. See the
+[Compute guide](https://github.com/absolutejs/compute#diagnose-native-tasks)
+for manual signature checks.
+
 With Compute 0.11.1, add `--preserve` to adopt custom Rust or a manual
 binding. Edited generated bindings become manually maintained. Verify the
 FFI declarations yourself. Use `--fetch` to download missing locked Cargo

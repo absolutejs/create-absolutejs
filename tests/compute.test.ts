@@ -53,7 +53,7 @@ for (const metrics of [false, true])
 					JSON.parse(source('package.json')).dependencies[
 						'@absolutejs/compute'
 					]
-				).toBe(enabled ? '0.11.1' : undefined);
+				).toBe(enabled ? '0.12.0' : undefined);
 				expect(
 					JSON.parse(source('package.json')).dependencies[
 						'@absolutejs/metrics'
