@@ -29,6 +29,22 @@ By default, the CLI will interactively prompt you for any missing configuration 
     bun create absolutejs my-app --auth none --engine none
     ```
 
+## Check a new project
+
+From the project directory, run `bun run absolute doctor`.
+Preview changes with `bun run absolute doctor --fix --dry-run`. Apply local
+repairs with `bun run absolute doctor --fix`. Doctor creates missing
+framework directories and adds blank keys to `.env.example`. Existing
+values stay intact. A blank example does not configure the environment.
+
+Starting with beta.516, dependency alignment requires
+`bun run absolute doctor --fix --install`. Add `--dry-run` first to see the
+workspace root, proposed overrides and affected package paths. This can run
+`bun install --force`, download dependencies and execute lifecycle scripts.
+If installation fails, Doctor tries to restore its own edits, reports any
+remaining backups and warns about partial installation. Review the lockfile,
+installed packages and script effects before retrying.
+
 ## Options
 
 ```text

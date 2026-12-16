@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Pin AbsoluteJS beta.516 for local Doctor repairs and explicit dependency installs."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.21.28"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Pin Compute 0.12 and AbsoluteJS beta.515 for native Doctor checks."
 				}
 			],
