@@ -56,8 +56,8 @@ describe('generated package.json', () => {
 	test('Svelte gets svelte-check and svelte2tsx for absolute typecheck', async () => {
 		const { devDependencies } = await generate({ svelte: 'svelte' });
 		expect(devDependencies?.['svelte-check']).toBeDefined();
-		// The native TypeScript 7 svelte-check looks for.
-		expect(devDependencies?.['@typescript/native-preview']).toBeDefined();
+		// The native TypeScript 7 checker is a nightly, so it is opt-in.
+		expect(devDependencies?.['@typescript/native-preview']).toBeUndefined();
 		expect(devDependencies?.['svelte2tsx']).toBeDefined();
 	});
 
