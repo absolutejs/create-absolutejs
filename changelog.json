@@ -5,6 +5,17 @@
 		{
 			"changes": [
 				{
+					"detail": "A new Svelte project no longer gets `@typescript/native-preview`, a dated nightly of TypeScript 7. `absolute typecheck` still uses the native checker when the package is installed (several times faster for svelte-check) and prints how to add it when it is not: `bun add -d @typescript/native-preview`. Existing projects keep it until they remove it. Matches `absolute add svelte` in @absolutejs/absolute.",
+					"kind": "changed",
+					"summary": "Svelte projects no longer install the TypeScript 7 nightly by default"
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.21.32"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Pin AbsoluteJS beta.519 for interrupted Doctor install recovery."
 				}
