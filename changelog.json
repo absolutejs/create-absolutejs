@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "New projects start on AbsoluteJS beta.630, which links the CSS a React page imports in production"
+				}
+			],
+			"date": "2026-12-27",
+			"version": "0.21.34"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "New projects start on AbsoluteJS beta.629"
 				}
 			],
