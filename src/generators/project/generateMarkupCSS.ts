@@ -159,6 +159,7 @@ header details nav a {
 
 	button {
 		background-color: #ffffff;
+		color: #1a1a1a;
 	}
 }
 ${

@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Buttons in new projects are readable in light mode",
+					"symbols": [
+						"starter"
+					]
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.21.35"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "New projects start on AbsoluteJS beta.630, which links the CSS a React page imports in production"
 				}

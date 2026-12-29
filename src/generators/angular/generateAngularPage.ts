@@ -139,6 +139,7 @@ export const generateCounterComponentCss = () => `button {
 	border: 1px solid transparent;
 	border-radius: 0.5rem;
 	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	color: #f5f5f5;
 	cursor: pointer;
 	font-family: inherit;
 	font-size: 1.1rem;
@@ -158,6 +159,7 @@ button:focus-visible {
 @media (prefers-color-scheme: light) {
 	button {
 		background-color: #ffffff;
+		color: #1a1a1a;
 	}
 }
 `;
