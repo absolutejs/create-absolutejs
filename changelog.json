@@ -6,10 +6,7 @@
 			"changes": [
 				{
 					"kind": "fixed",
-					"summary": "Buttons in new projects are readable in light mode",
-					"symbols": [
-						"starter"
-					]
+					"summary": "Buttons in new projects are readable in light mode"
 				}
 			],
 			"date": "2026-12-29",
