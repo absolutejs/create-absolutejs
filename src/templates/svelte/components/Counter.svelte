@@ -18,6 +18,7 @@
 	@media (prefers-color-scheme: light) {
 		button {
 			background-color: #ffffff;
+			color: #1a1a1a;
 		}
 	}
 </style>
