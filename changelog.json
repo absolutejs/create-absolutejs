@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "New projects start on AbsoluteJS beta.632, where a page can import a package's stylesheet while you develop. Before, that page stopped with \"__export is not defined\""
+				}
+			],
+			"date": "2026-12-31",
+			"version": "0.21.36"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Buttons in new projects are readable in light mode"
 				}
